@@ -40,17 +40,6 @@ A hybrid JS/TS linter combining the ergonomics of writing rules in TypeScript wi
 
 ---
 
-## 📊 GitHub Stats
-
-<div align="center">
-
-![Barry's GitHub Stats](https://github-readme-stats.vercel.app/api?username=barrymichaeldoyle&show_icons=true&hide_border=true&theme=dark)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=barrymichaeldoyle&layout=compact&hide_border=true&theme=dark)
-
-</div>
-
----
-
 ## ✍️ Latest from Dev.to
 
 - [Stop Using ChatGPT To Write Your Blog Posts For You!...](https://dev.to/barrymichaeldoyle/stop-using-chatgpt-to-write-your-blog-posts-for-you-its-not-working-139g) - 16/11/2023
