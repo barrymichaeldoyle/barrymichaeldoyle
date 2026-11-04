@@ -9,6 +9,7 @@ Staff TypeScript engineer. Outside work I build open source developer tools, gam
 [![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?style=flat&logo=YouTube&logoColor=white)](https://www.youtube.com/barrymichaeldoyle)
 [![Twitch](https://img.shields.io/badge/Twitch-%239146FF.svg?style=flat&logo=Twitch&logoColor=white)](https://www.twitch.tv/barrymichaeldoyle)
 [![Dev.to](https://img.shields.io/badge/Dev.to-0A0A0A?style=flat&logo=devdotto&logoColor=white)](https://dev.to/barrymichaeldoyle)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%23EA4AAA.svg?style=flat&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/barrymichaeldoyle)
 
 </div>
 
