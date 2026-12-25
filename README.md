@@ -1,4 +1,4 @@
-<a href="https://barrymichaeldoyle.com"><img src="cards/out/hero.png" width="100%" alt="Barry Michael Doyle. Software engineer. Always building something: apps, games and open source dev tools. Committer at Flint." /></a>
+<a href="https://barrymichaeldoyle.com"><img src="cards/out/hero.png" width="100%" alt="Barry Michael Doyle. Software engineer. Always building something: apps, games and open source dev tools. Buffer Commit Award winner. On the Flint committer team." /></a>
 
 <p>
   <a href="https://barrymichaeldoyle.com/howzit/"><img src="cards/out/howzit.png" width="49%" alt="Howzit: Health Coach. Tell it what you ate. It does the counting. In closed testing." /></a>
