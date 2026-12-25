@@ -410,7 +410,8 @@
       #trmnl-games .brand {
         color: #ffd166;
         font-weight: 400;
-        font-size: 28px;
+        font-size: 26px;
+        padding-left: 27%;
       }
       #trmnl-games .brand img {
         width: 36px;
@@ -709,6 +710,56 @@
       #flint .note {
         color: #cec2af;
       }
+
+      /* ---------- Social banners ---------- */
+      /* Each platform lays the profile photo over the bottom left, so the
+         words start a third of the way in. */
+      .banner {
+        flex: none;
+        padding-left: 31%;
+        padding-right: 5%;
+      }
+      .banner h1 {
+        font-size: 2.9em;
+        white-space: normal;
+      }
+      .banner .sub {
+        margin-top: 0.55em;
+        font-size: 1.12em;
+        letter-spacing: -0.02em;
+        color: #cfe0ea;
+      }
+      .banner .links {
+        margin-top: 1.1em;
+        padding-top: 0.8em;
+        font-size: 0.8em;
+      }
+      #x-banner {
+        width: 1500px;
+        height: 500px;
+        font-size: 34px;
+      }
+      #linkedin-banner {
+        width: 1584px;
+        height: 396px;
+        font-size: 31px;
+      }
+      #twitch-banner {
+        width: 1200px;
+        height: 480px;
+        font-size: 26px;
+        padding-left: 27%;
+      }
+      /* YouTube crops to a 1546 by 423 strip in the middle on most screens. */
+      #youtube-banner {
+        width: 2560px;
+        height: 1440px;
+        font-size: 50px;
+        padding: 0 607px;
+      }
+      #youtube-banner h1 {
+        font-size: 2.3em;
+      }
     </style>
   </head>
   <body>
@@ -844,6 +895,42 @@
       <h2>On the committer team at <em>Flint</em>.</h2>
       <img class="mark" src="src/assets/flint-logo.svg" alt="" />
       <div class="note"><span class="go">Visit Flint</span>A fast, friendly linter for JavaScript and TypeScript</div>
+    </div>
+
+    <div class="frame banner" id="x-banner">
+      <h1>Always building something</h1>
+      <p class="sub">Apps, games and open source dev tools.</p>
+      <div class="links">
+        <span>barrymichaeldoyle.com</span>
+        <span class="fl"><img src="src/assets/flint-logo.svg" alt="" />Committer at Flint</span>
+      </div>
+    </div>
+
+    <div class="frame banner" id="linkedin-banner">
+      <h1>Always building something</h1>
+      <p class="sub">Apps, games and open source dev tools.</p>
+      <div class="links">
+        <span>barrymichaeldoyle.com</span>
+        <span class="fl"><img src="src/assets/flint-logo.svg" alt="" />Committer at Flint</span>
+      </div>
+    </div>
+
+    <div class="frame banner" id="twitch-banner">
+      <h1>Always building something</h1>
+      <p class="sub">Apps, games and open source dev tools.</p>
+      <div class="links">
+        <span>barrymichaeldoyle.com</span>
+        <span class="fl"><img src="src/assets/flint-logo.svg" alt="" />Committer at Flint</span>
+      </div>
+    </div>
+
+    <div class="frame banner" id="youtube-banner">
+      <h1>Always building something</h1>
+      <p class="sub">Apps, games and open source dev tools.</p>
+      <div class="links">
+        <span>barrymichaeldoyle.com</span>
+        <span class="fl"><img src="src/assets/flint-logo.svg" alt="" />Committer at Flint</span>
+      </div>
     </div>
   </body>
 </html>
