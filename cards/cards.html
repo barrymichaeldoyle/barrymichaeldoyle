@@ -1,0 +1,849 @@
+<!doctype html>
+<!--
+  The images in the profile README, and the social banners. Each element with
+  an id is captured to out/<id>.png by render.mjs.
+
+  Fonts and artwork come from the website's checkout, which must sit beside
+  this repo as ../barrymichaeldoyle-web with its dependencies installed.
+  Colours and type follow that repo's DESIGN.md.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../../barrymichaeldoyle-web/" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/bricolage-grotesque/opsz.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/archivo/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/archivo/wght-italic.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/fraunces/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/fredoka/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/inter/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/noto-sans/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/pixelify-sans/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/schibsted-grotesk/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-mono/latin-400.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-mono/latin-500.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource/platypi/latin-600.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource/press-start-2p/latin-400.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: transparent;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: 24px;
+        width: 1860px;
+        -webkit-font-smoothing: antialiased;
+      }
+      img,
+      svg {
+        display: block;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* ---------- Barry's frame: the hero and the banners ---------- */
+      .frame {
+        position: relative;
+        overflow: hidden;
+        background: #062436;
+        color: #f2f7fa;
+        font-family: 'Bricolage Grotesque Variable', sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .frame::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(55% 70% at 84% 8%, #2a76a6 0%, rgba(28, 90, 130, 0.6) 34%, rgba(6, 36, 54, 0) 76%),
+          radial-gradient(50% 60% at 8% 100%, rgba(28, 90, 130, 0.45) 0%, rgba(6, 36, 54, 0) 70%);
+      }
+      .frame > * {
+        position: relative;
+      }
+      .frame .intro {
+        display: flex;
+        align-items: center;
+        gap: 0.9em;
+      }
+      .frame .face {
+        flex: none;
+        width: 4.2em;
+        height: 4.2em;
+        border-radius: 50%;
+        border: 0.1em solid #f2f7fa;
+        box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.3),
+          0 18px 36px -10px rgba(0, 0, 0, 0.55);
+      }
+      .frame .bio {
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+        color: #cfe0ea;
+        max-width: 26ch;
+        text-wrap: balance;
+      }
+      .frame .bio b {
+        display: block;
+        font-weight: 700;
+        color: #f2f7fa;
+      }
+      .frame h1 {
+        line-height: 0.9;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+        margin-left: -0.04em;
+      }
+      .frame .links {
+        border-top: 1px solid rgba(207, 224, 234, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 500;
+        color: #cfe0ea;
+      }
+      .frame .fl {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        color: #ffc48a;
+      }
+      .frame .fl img {
+        height: 1.3em;
+      }
+
+      #hero {
+        width: 1760px;
+        height: 600px;
+        padding: 0 88px;
+        border-radius: 32px;
+        font-size: 34px;
+      }
+      #hero h1 {
+        font-size: 196.5px;
+        margin-top: 34px;
+      }
+      #hero .links {
+        margin-top: 40px;
+        padding-top: 30px;
+        font-size: 30px;
+      }
+
+      /* ---------- Project cards ---------- */
+      .card {
+        position: relative;
+        overflow: hidden;
+        width: 864px;
+        height: 560px;
+        padding: 44px 48px;
+        border-radius: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card > * {
+        position: relative;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 600;
+        height: 44px;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+      }
+      .go {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        height: 60px;
+        padding: 0 26px;
+        font-size: 24px;
+        font-weight: 600;
+        background: var(--go);
+        color: var(--go-ink);
+      }
+      .note {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 21px;
+      }
+      .note .go {
+        margin-top: 0;
+      }
+
+      /* Howzit */
+      #howzit {
+        background: #000;
+        color: #fff;
+        font-family: -apple-system, 'SF Pro Display', system-ui, sans-serif;
+      }
+      #howzit::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(60% 60% at 8% 96%, rgba(255, 106, 26, 0.4), transparent 70%),
+          radial-gradient(45% 50% at 92% 20%, rgba(255, 106, 26, 0.22), transparent 70%);
+      }
+      #howzit .brand img {
+        border-radius: 11px;
+      }
+      #howzit h2 {
+        margin-top: 34px;
+        font-size: 66px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      #howzit h2 em {
+        font-style: normal;
+        color: #ff7a2e;
+      }
+      #howzit .note {
+        color: #a1a1a8;
+      }
+      #howzit .go {
+        --go: #ff7a2e;
+        --go-ink: #000;
+        font-weight: 700;
+        border-radius: 999px;
+      }
+      #howzit .phone {
+        position: absolute;
+        width: 188px;
+        height: auto;
+        border-radius: 30px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      }
+
+      /* Grand Prix Picks */
+      #gpp {
+        background: #d4ff3f;
+        color: #101113;
+        font-family: 'Archivo Variable', sans-serif;
+      }
+      #gpp .brand {
+        letter-spacing: -0.02em;
+      }
+      #gpp .brand img {
+        width: 36px;
+        height: 36px;
+      }
+      #gpp h2 {
+        margin-top: 22px;
+        font-size: 64px;
+        line-height: 0.95;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        max-width: 500px;
+      }
+      #gpp .eg {
+        margin-top: 30px;
+        font: 500 15px/1 'IBM Plex Mono', monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        opacity: 0.7;
+      }
+      #gpp .grid {
+        display: flex;
+        gap: 8px;
+        margin: 10px 0 0 8px;
+      }
+      #gpp .grid li {
+        background: #101113;
+        color: #f2f2f0;
+        transform: skewX(-12deg);
+        padding: 10px 18px 10px 14px;
+        border-left: 4px solid var(--t);
+        width: 92px;
+      }
+      #gpp .grid li > * {
+        display: block;
+        transform: skewX(12deg);
+      }
+      #gpp .grid small {
+        font: 400 14px/1 'IBM Plex Mono', monospace;
+        color: #b7c7e1;
+      }
+      #gpp .grid b {
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin-top: 5px;
+      }
+      #gpp .go {
+        --go: #101113;
+        --go-ink: #d4ff3f;
+        font: italic 900 22px/1 'Archivo Variable', sans-serif;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        height: 54px;
+      }
+      #gpp .phone {
+        position: absolute;
+        width: 250px;
+        height: auto;
+        border-radius: 38px;
+        box-shadow: 0 24px 50px rgba(16, 17, 19, 0.35);
+      }
+      #gpp .cheq {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 20px;
+        background: conic-gradient(#101113 25%, transparent 0 50%, #101113 0 75%, transparent 0) 0 0/20px 20px;
+      }
+
+      /* Offline Sudoku */
+      #sudoku {
+        background: #ffe68e;
+        color: #103624;
+        font-family: 'Fredoka Variable', sans-serif;
+      }
+      #sudoku h2 {
+        font-size: 132px;
+        line-height: 0.8;
+        font-weight: 700;
+        letter-spacing: -0.018em;
+        margin-top: 4px;
+      }
+      #sudoku .lead {
+        margin-top: 22px;
+        font-size: 27px;
+        line-height: 1.22;
+        font-weight: 500;
+      }
+      #sudoku .lead span {
+        display: block;
+      }
+      #sudoku .art {
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 864px;
+        mask-image: linear-gradient(to bottom, transparent 0, #000 34%);
+        height: auto;
+      }
+
+      /* TRMNL plugins */
+      #trmnl-plugins {
+        background: #f2efe9;
+        color: #3d3d3e;
+        font-family: 'Inter Variable', sans-serif;
+      }
+      #trmnl-plugins .logo {
+        width: 190px;
+        height: auto;
+        margin-top: 2px;
+      }
+      #trmnl-plugins h2 {
+        margin-top: 44px;
+        font-size: 50px;
+        line-height: 1.04;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: #22201e;
+        max-width: 9.5ch;
+      }
+      #trmnl-plugins .go {
+        --go: #f8654b;
+        --go-ink: #22201e;
+        border-radius: 999px;
+      }
+      #trmnl-plugins .plugins {
+        position: absolute;
+        right: 40px;
+        top: 44px;
+        width: 392px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      #trmnl-plugins .plugins li {
+        background: #f6f4f0;
+        border: 1px solid #dedad2;
+        border-radius: 16px;
+        padding: 10px 10px 14px;
+      }
+      #trmnl-plugins .plugins img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #dedad2;
+        background: #fff;
+      }
+      #trmnl-plugins .plugins b {
+        display: block;
+        margin-top: 10px;
+        font-size: 17px;
+        line-height: 1.2;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: #22201e;
+      }
+
+      /* TRMNL Games */
+      #trmnl-games {
+        background: #15122b;
+        color: #f4f1ff;
+        align-items: center;
+        text-align: center;
+        font-family: 'Pixelify Sans Variable', sans-serif;
+      }
+      #trmnl-games .brand {
+        color: #ffd166;
+        font-weight: 400;
+        font-size: 28px;
+      }
+      #trmnl-games .brand img {
+        width: 36px;
+        height: 36px;
+        image-rendering: pixelated;
+      }
+      #trmnl-games h2 {
+        margin-top: 20px;
+        font-size: 61px;
+        line-height: 1;
+        font-weight: 400;
+        max-width: 15ch;
+        text-wrap: balance;
+      }
+      #trmnl-games .screens {
+        margin-top: 34px;
+        display: flex;
+        gap: 28px;
+      }
+      #trmnl-games .device {
+        background: #3a3566;
+        border-radius: 20px;
+        padding: 14px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+      #trmnl-games .device img {
+        width: 320px;
+        height: auto;
+        background: #fff;
+      }
+
+      /* Dispatchlet */
+      #dispatchlet {
+        background: #121614;
+        color: #ecefec;
+        font-family: 'Schibsted Grotesk Variable', sans-serif;
+      }
+      #dispatchlet .hd {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #dispatchlet .wordmark {
+        height: 40px;
+        width: auto;
+      }
+      #dispatchlet .award {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 18px 10px 14px;
+        border: 1px solid rgb(255 255 255 / 0.14);
+        border-radius: 12px;
+        background: #18211d;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 500;
+      }
+      #dispatchlet .award img {
+        height: 34px;
+        width: auto;
+        padding-right: 14px;
+        border-right: 1px solid rgb(255 255 255 / 0.22);
+        box-sizing: content-box;
+      }
+      #dispatchlet .award svg {
+        color: #f5cf7a;
+        width: 26px;
+        height: 26px;
+        margin-right: -4px;
+      }
+      #dispatchlet h2 {
+        margin-top: 32px;
+        font-size: 60px;
+        line-height: 1.05;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        max-width: 18ch;
+      }
+      #dispatchlet h2 .buffer {
+        white-space: nowrap;
+      }
+      #dispatchlet h2 svg {
+        display: inline-block;
+        width: 0.72em;
+        height: 0.72em;
+        margin-right: 0.14em;
+        vertical-align: -0.02em;
+        fill: currentColor;
+      }
+      #dispatchlet .run {
+        position: absolute !important;
+        left: 48px;
+        top: 440px;
+        width: 1180px;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+      }
+      #dispatchlet .go {
+        --go: #5cc9a8;
+        --go-ink: #121614;
+        font-weight: 500;
+        margin-top: 30px;
+      }
+      #dispatchlet::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 90px;
+        background: linear-gradient(to top, #121614, rgba(18, 22, 20, 0));
+      }
+      #dispatchlet .go {
+        z-index: 2;
+      }
+
+      /* Report Buddy */
+      #report-buddy {
+        background: linear-gradient(160deg, #f0f9ff, #fff 45%, #dbeafe);
+        color: #0f172a;
+        font-family: 'Noto Sans Variable', sans-serif;
+        align-items: center;
+        text-align: center;
+      }
+      #report-buddy .brand {
+        font-weight: 400;
+      }
+      #report-buddy .brand img {
+        border-radius: 9px;
+        width: 40px;
+        height: 40px;
+      }
+      #report-buddy h2 {
+        margin-top: 20px;
+        font-size: 52px;
+        line-height: 1.06;
+        font-weight: 800;
+        margin-top: 30px !important;
+        letter-spacing: -0.03em;
+        max-width: 760px;
+      }
+      #report-buddy h2 em {
+        font-style: normal;
+        color: #0369a1;
+      }
+      #report-buddy .win {
+        position: absolute !important;
+        left: 82px;
+        top: 350px;
+        width: 700px;
+        border-radius: 14px 14px 0 0;
+        overflow: hidden;
+        border: 1px solid #bfdbfe;
+        box-shadow: 0 24px 60px rgba(3, 105, 161, 0.25);
+      }
+      #report-buddy .win img {
+        width: 100%;
+        height: auto;
+      }
+      #report-buddy .go {
+        --go: linear-gradient(90deg, #0369a1, #1d4ed8);
+        --go-ink: #fff;
+        border-radius: 8px;
+        margin-top: 26px;
+        height: 54px;
+      }
+
+      /* Mealy */
+      #mealy {
+        background: #faf7f0;
+        color: #262115;
+        font-family: 'Inter Variable', sans-serif;
+      }
+      #mealy .brand {
+        font-family: 'Fraunces Variable', serif;
+        color: #2d5a3d;
+        font-size: 30px;
+      }
+      #mealy .brand img {
+        border-radius: 9px;
+      }
+      #mealy h2 {
+        margin-top: 40px;
+        font: 600 72px/0.98 'Fraunces Variable', serif;
+        letter-spacing: -0.035em;
+        max-width: 7ch;
+      }
+      #mealy .week {
+        position: absolute;
+        right: 24px;
+        top: 132px;
+        width: 420px;
+        height: auto;
+        transform: rotate(2.5deg);
+        filter: drop-shadow(0 20px 30px rgba(38, 33, 21, 0.18));
+      }
+      #mealy .go {
+        --go: #c8442c;
+        --go-ink: #fff;
+        border-radius: 8px;
+      }
+
+      /* Patch Pulse */
+      #patch-pulse {
+        background: #020403;
+        color: #d8f9ea;
+        font-family: 'Inter Variable', sans-serif;
+      }
+      #patch-pulse .logo {
+        width: 520px;
+        height: auto;
+        margin: -6px 0 0 -6px;
+        mix-blend-mode: screen;
+      }
+      #patch-pulse h2 {
+        margin-top: 30px;
+        font-size: 54px;
+        line-height: 1.08;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: #f5fff9;
+        max-width: 14ch;
+      }
+      #patch-pulse .ways {
+        margin-top: 26px;
+        display: flex;
+        font-size: 23px;
+        font-weight: 600;
+        color: #25ed9c;
+      }
+      #patch-pulse .ways li {
+        padding: 2px 22px;
+        border-left: 1px solid rgba(37, 237, 156, 0.3);
+      }
+      #patch-pulse .ways li:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+      #patch-pulse .beat {
+        position: absolute !important;
+        left: 250px;
+        right: 0;
+        bottom: 22px;
+        height: 120px;
+        opacity: 0.55;
+        mask-image: linear-gradient(to right, transparent 0, #000 25%, #000 88%, transparent 100%);
+      }
+      #patch-pulse .beat svg {
+        width: 100%;
+        height: 100%;
+      }
+      #patch-pulse .go {
+        --go: #25ed9c;
+        --go-ink: #04140d;
+        border-radius: 8px;
+      }
+
+      /* Flint */
+      #flint {
+        background: #0b1628;
+        color: #fbf4e6;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      #flint .brand {
+        color: #f58a3a;
+        font-family: Platypi, serif;
+        font-size: 30px;
+      }
+      #flint h2 {
+        margin-top: 30px;
+        font-family: Platypi, serif;
+        font-weight: 600;
+        font-size: 68px;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        max-width: 9ch;
+      }
+      #flint h2 em {
+        font-style: normal;
+        color: #f58a3a;
+      }
+      #flint .mark {
+        position: absolute;
+        right: 70px;
+        top: 150px;
+        width: 220px;
+        height: auto;
+        filter: drop-shadow(0 0 60px rgba(245, 138, 58, 0.35));
+      }
+      #flint .go {
+        --go: #f58a3a;
+        --go-ink: #2a1304;
+        border-radius: 999px;
+      }
+      #flint .note {
+        color: #cec2af;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" id="hero">
+      <div class="intro">
+        <img class="face" src="src/assets/barry.webp" alt="" />
+        <p class="bio"><b>Software engineer.</b> Always building something: apps, games and open source dev tools.</p>
+      </div>
+      <h1>Barry Michael Doyle</h1>
+      <div class="links">
+        <span>barrymichaeldoyle.com</span>
+        <span class="fl"><img src="src/assets/flint-logo.svg" alt="" />Committer at Flint</span>
+      </div>
+    </div>
+
+    <div class="card" id="howzit">
+      <div class="brand"><img src="src/assets/howzit-icon.webp" alt="" />Howzit: Health Coach</div>
+      <h2>Tell it what<br />you <em>ate</em>.<br />It does the<br />counting.</h2>
+      <div class="note"><span class="go">About Howzit</span>In closed testing</div>
+      <img class="phone" style="right: 222px; top: 170px" src="src/assets/howzit-coach.webp" alt="" />
+      <img class="phone" style="right: 24px; top: 64px" src="src/assets/howzit-today.webp" alt="" />
+    </div>
+
+    <div class="card" id="gpp">
+      <div class="brand"><img src="src/assets/gpp-mark.svg" alt="" />Grand Prix Picks</div>
+      <h2>Predict the F1<br />Top 5, session<br />by session.</h2>
+      <p class="eg">An example top five</p>
+      <ul class="grid">
+        <li style="--t: #ff8000"><small>P1</small><b>NOR</b></li>
+        <li style="--t: #ff8000"><small>P2</small><b>PIA</b></li>
+        <li style="--t: #27f4d2"><small>P3</small><b>ANT</b></li>
+        <li style="--t: #27f4d2"><small>P4</small><b>RUS</b></li>
+        <li style="--t: #3671c6"><small>P5</small><b>VER</b></li>
+      </ul>
+      <span class="go">Play it</span>
+      <img class="phone" style="right: 34px; top: 40px; transform: rotate(5deg)" src="src/assets/gpp-top5.webp" alt="" />
+      <div class="cheq"></div>
+    </div>
+
+    <div class="card" id="sudoku">
+      <img class="art" src="src/assets/sudoku-header.webp" alt="" />
+      <h2>sudoku</h2>
+      <p class="lead"><span>Classic puzzles.</span><span>Works offline.</span><span>No ads while you solve.</span></p>
+    </div>
+
+    <div class="card" id="trmnl-plugins">
+      <img class="logo" src="src/assets/trmnl-logo.svg" alt="" />
+      <h2>Plugins for the e-ink screen on your desk.</h2>
+      <span class="go">See them on TRMNL</span>
+      <ul class="plugins">
+        <li><img src="public/trmnl/485545.png" alt="" /><b>Formula 1 Race Weekend</b></li>
+        <li><img src="public/trmnl/500911.png" alt="" /><b>Obsidian Screens</b></li>
+        <li><img src="public/trmnl/494585.png" alt="" /><b>Daily Bread: Bible Verses</b></li>
+        <li><img src="public/trmnl/499993.png" alt="" /><b>AdMob Earnings</b></li>
+      </ul>
+    </div>
+
+    <div class="card" id="trmnl-games">
+      <div class="brand"><img src="src/assets/trmnl-games-icon.svg" alt="" />TRMNL Games</div>
+      <h2>Games that play themselves on your TRMNL.</h2>
+      <div class="screens">
+        <div class="device"><img src="src/assets/dc-screen.webp" alt="" /></div>
+        <div class="device"><img src="src/assets/ia-screen.webp" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="card" id="dispatchlet">
+      <div class="hd">
+        <img class="wordmark" src="src/assets/dispatchlet-wordmark.svg" alt="" />
+        <div class="award">
+          <img src="src/assets/buffer-commit-lockup.svg" alt="" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3.5h10v5.5a5 5 0 0 1-10 0z" />
+            <path d="M7 5.5H5a1.5 1.5 0 0 0-1.5 1.5v.5A3 3 0 0 0 6.5 10.5H7.3" />
+            <path d="M17 5.5h2a1.5 1.5 0 0 1 1.5 1.5v.5a3 3 0 0 1-3 3h-.8" />
+            <path d="M10.5 14v2.5c0 .8-.6 1.5-1.4 1.8L8 18.8v1.7h8v-1.7l-1.1-.5c-.8-.3-1.4-1-1.4-1.8V14" />
+          </svg>
+          Commit Award winner
+        </div>
+      </div>
+      <h2>
+        Finds stories on your topic and writes your
+        <span class="buffer"
+          ><svg viewBox="0 0 24 24"><path d="M1.371 5.476L11.943 0l10.686 5.476-10.686 5.495zm3.36 4.81l7.212 3.547 7.288-3.547 3.398 1.655-10.686 5.202L1.371 11.94zm0 6.171l7.212 3.911 7.288-3.91 3.398 1.815L11.943 24 1.371 18.273z" /></svg
+          >Buffer</span
+        >
+        posts.
+      </h2>
+      <span class="go">Try Dispatchlet</span>
+      <img class="run" src="src/assets/dispatchlet-run.webp" alt="" />
+    </div>
+
+    <div class="card" id="report-buddy">
+      <div class="brand"><img src="src/assets/rb-icon.webp" alt="" />Report Buddy</div>
+      <h2>From raw test scores to a<br /><em>neuropsychological report</em>.</h2>
+      <span class="go">Visit Report Buddy</span>
+      <div class="win"><img src="src/assets/rb-editor.webp" alt="" /></div>
+    </div>
+
+    <div class="card" id="mealy">
+      <div class="brand"><img src="src/assets/mealy-mark.svg" alt="" />Mealy</div>
+      <h2>Dinner, sorted for the week.</h2>
+      <img class="week" src="src/assets/mealy-week.webp" alt="" />
+      <span class="go">Open Mealy</span>
+    </div>
+
+    <div class="card" id="patch-pulse">
+      <img class="logo" src="src/assets/pp-logo.svg" alt="" />
+      <h2>Keep a pulse on your npm dependencies.</h2>
+      <ul class="ways">
+        <li>CLI</li>
+        <li>VS Code</li>
+        <li>Slack</li>
+        <li>Discord</li>
+      </ul>
+      <div class="beat">
+        <svg viewBox="0 -60 1986 280" preserveAspectRatio="none">
+          <path
+            d="M0 120H262L274 98L288 152L310 -40L334 198L348 84L360 120H1244L1256 148L1272 34L1290 172L1302 120H1986"
+            fill="none"
+            stroke="#25ED9C"
+            stroke-width="3"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+      <span class="go">Read the docs</span>
+    </div>
+
+    <div class="card" id="flint">
+      <div class="brand">Flint</div>
+      <h2>On the committer team at <em>Flint</em>.</h2>
+      <img class="mark" src="src/assets/flint-logo.svg" alt="" />
+      <div class="note"><span class="go">Visit Flint</span>A fast, friendly linter for JavaScript and TypeScript</div>
+    </div>
+  </body>
+</html>
