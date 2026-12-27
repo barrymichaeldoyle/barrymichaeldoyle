@@ -137,14 +137,38 @@
 
       #hero {
         width: 1760px;
-        height: 600px;
+        height: 680px;
         padding: 0 88px;
         border-radius: 32px;
         font-size: 34px;
       }
       #hero h1 {
         font-size: 196.5px;
-        margin-top: 34px;
+        margin-bottom: 48px;
+      }
+      #hero .bio {
+        max-width: 14em;
+      }
+      #hero .bio b {
+        font-size: 1.22em;
+        margin-bottom: 0.22em;
+      }
+      #hero .phrase {
+        margin-left: auto;
+        width: 49%;
+        font-size: 94px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      #hero .tiles {
+        display: flex;
+        margin-top: 20px;
+      }
+      #hero .tiles svg {
+        width: calc(100% / 9);
+        font: 800 86px system-ui;
+        letter-spacing: 0;
       }
       #hero .links {
         margin-top: 40px;
@@ -781,11 +805,12 @@
   </head>
   <body>
     <div class="frame" id="hero">
+      <h1>Barry Michael Doyle</h1>
       <div class="intro">
         <img class="face" src="src/assets/barry.webp" alt="" />
-        <p class="bio"><b>Software engineer.</b> Always building something: apps, games and open source dev tools.</p>
+        <p class="bio"><b>Software engineer.</b> Apps, games and open source dev tools.</p>
+        <div class="phrase">Always building<div class="tiles"></div></div>
       </div>
-      <h1>Barry Michael Doyle</h1>
       <div class="links">
         <span>barrymichaeldoyle.com</span>
         <span class="mentions"><span class="aw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10v5.5a5 5 0 0 1-10 0z" /><path d="M7 5.5H5a1.5 1.5 0 0 0-1.5 1.5v.5A3 3 0 0 0 6.5 10.5H7.3" /><path d="M17 5.5h2a1.5 1.5 0 0 1 1.5 1.5v.5a3 3 0 0 1-3 3h-.8" /><path d="M10.5 14v2.5c0 .8-.6 1.5-1.4 1.8L8 18.8v1.7h8v-1.7l-1.1-.5c-.8-.3-1.4-1-1.4-1.8V14" /></svg>Buffer Commit Award winner</span><span class="fl"><img src="src/assets/flint-logo.svg" alt="" />Flint committer team</span></span>

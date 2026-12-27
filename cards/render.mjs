@@ -10,6 +10,18 @@ const only = process.argv.slice(2);
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1200 } });
 await page.goto(new URL('cards.html', here).href, { waitUntil: 'networkidle' });
+// Use the same outlines and colours as the portfolio (Node 22.18+).
+if (!only.length || only.includes('hero')) {
+  const { something } = await import('../../barrymichaeldoyle-web/src/screens/Home/letters.ts');
+  await page.locator('#hero .tiles').evaluate((tiles, letters) => {
+    tiles.innerHTML = letters.map(({ ground, ink, outline, letter }) => {
+      const glyph = outline
+        ? `<path d="${outline}" />`
+        : `<text x="40" y="74" text-anchor="middle">${letter}</text>`;
+      return `<svg viewBox="0 0 80 100" style="background:${ground}" fill="${ink}">${glyph}</svg>`;
+    }).join('');
+  }, something);
+}
 await page.evaluate(() => document.fonts.ready);
 await mkdir(new URL('out/', here), { recursive: true });
 await mkdir(new URL('../social/', here), { recursive: true });

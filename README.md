@@ -13,12 +13,6 @@
   <a href="https://flint.fyi"><img src="cards/out/flint.png" width="49%" alt="On the committer team at Flint, a fast, friendly linter for JavaScript and TypeScript." /></a>
 </p>
 
-### A few smaller things I've made
-
-- **[MSW Panel](https://github.com/barrymichaeldoyle/msw-panel)**: devtools for Mock Service Worker. See your handlers and toggle them on and off.
-- **[Convex Inspect](https://github.com/barrymichaeldoyle/convex-inspect)**: a development panel for Convex apps.
-- **[supabase-react-query-codegen](https://github.com/barrymichaeldoyle/supabase-react-query-codegen)**: generates React Query hooks and TypeScript types from a Supabase database.
-
 <p>
   <a href="https://x.com/barrymdoyle"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/icons/x-dark.svg" /><img src="cards/icons/x-light.svg" width="22" height="22" alt="X" /></picture></a>&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/barry-michael-doyle-11369683/"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/icons/linkedin-dark.svg" /><img src="cards/icons/linkedin-light.svg" width="22" height="22" alt="LinkedIn" /></picture></a>&nbsp;&nbsp;
