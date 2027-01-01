@@ -2,7 +2,7 @@
 
 <p>
   <a href="https://barrymichaeldoyle.com/howzit/"><img src="cards/out/howzit.png" width="49%" alt="Howzit: Health Coach. Tell it what you ate. It does the counting. In closed testing." /></a>
-  <a href="https://grandprixpicks.com"><img src="cards/out/gpp.png" width="49%" alt="Grand Prix Picks. Predict the F1 Top 5, session by session." /></a>
+  <a href="https://grandprixpicks.com"><img src="cards/out/gpp.png" width="49%" alt="Grand Prix Picks. Predict the F1 Top 5." /></a>
   <a href="https://barrymichaeldoyle.com/sudoku/"><img src="cards/out/sudoku.png" width="49%" alt="Offline Sudoku. Classic puzzles. Works offline. No ads while you solve." /></a>
   <a href="https://trmnl.com/recipes?user_id=45777"><img src="cards/out/trmnl-plugins.png" width="49%" alt="TRMNL plugins. Plugins for the e-ink screen on your desk: Formula 1 Race Weekend, Obsidian Screens, Daily Bread: Bible Verses and AdMob Earnings." /></a>
   <a href="https://trmnlgames.com"><img src="cards/out/trmnl-games.png" width="49%" alt="TRMNL Games. Games that play themselves on your TRMNL: Desk Crawler and Idle Angler." /></a>

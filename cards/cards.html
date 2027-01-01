@@ -12,16 +12,13 @@
     <meta charset="utf-8" />
     <base href="../../barrymichaeldoyle-web/" />
     <link rel="stylesheet" href="node_modules/@fontsource-variable/bricolage-grotesque/opsz.css" />
-    <link rel="stylesheet" href="node_modules/@fontsource-variable/archivo/wght.css" />
-    <link rel="stylesheet" href="node_modules/@fontsource-variable/archivo/wght-italic.css" />
     <link rel="stylesheet" href="node_modules/@fontsource-variable/fraunces/wght.css" />
     <link rel="stylesheet" href="node_modules/@fontsource-variable/fredoka/wght.css" />
     <link rel="stylesheet" href="node_modules/@fontsource-variable/inter/wght.css" />
     <link rel="stylesheet" href="node_modules/@fontsource-variable/noto-sans/wght.css" />
     <link rel="stylesheet" href="node_modules/@fontsource-variable/pixelify-sans/wght.css" />
+    <link rel="stylesheet" href="node_modules/@fontsource-variable/rubik/wght.css" />
     <link rel="stylesheet" href="node_modules/@fontsource-variable/schibsted-grotesk/wght.css" />
-    <link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-mono/latin-400.css" />
-    <link rel="stylesheet" href="node_modules/@fontsource/ibm-plex-mono/latin-500.css" />
     <link rel="stylesheet" href="node_modules/@fontsource/platypi/latin-600.css" />
     <link rel="stylesheet" href="node_modules/@fontsource/press-start-2p/latin-400.css" />
     <style>
@@ -272,81 +269,112 @@
 
       /* Grand Prix Picks */
       #gpp {
-        background: #d4ff3f;
-        color: #101113;
-        font-family: 'Archivo Variable', sans-serif;
+        isolation: isolate;
+        background: radial-gradient(ellipse at 50% 45%, #3a3a1c, #1b1911 70%);
+        color: #fff6dc;
+        font-family: 'Rubik Variable', sans-serif;
+      }
+      #gpp::before,
+      #gpp::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(rgb(230 255 138 / 0.15), transparent 85%);
+        clip-path: polygon(2% 0, 12% 0, 60% 100%, 16% 100%, 0 50%, 0 0);
+      }
+      #gpp::after {
+        transform: scaleX(-1);
       }
       #gpp .brand {
+        font-weight: 800;
         letter-spacing: -0.02em;
       }
-      #gpp .brand img {
-        width: 36px;
-        height: 36px;
+      #gpp .brand svg {
+        width: 42px;
       }
       #gpp h2 {
-        margin-top: 22px;
-        font-size: 64px;
-        line-height: 0.95;
-        font-weight: 600;
-        letter-spacing: -0.04em;
-        max-width: 500px;
+        margin-top: 18px;
+        font-size: 72px;
+        line-height: 0.98;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        color: #d4ff3f;
+        text-shadow: 0 4px 0 #0d0c08;
       }
       #gpp .eg {
-        margin-top: 30px;
-        font: 500 15px/1 'IBM Plex Mono', monospace;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        opacity: 0.7;
+        margin-top: 14px;
+        font-size: 17px;
+        font-weight: 500;
+        color: #cfc6a9;
       }
-      #gpp .grid {
+      #gpp .podium {
         display: flex;
-        gap: 8px;
-        margin: 10px 0 0 8px;
+        align-items: flex-end;
+        gap: 7px;
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
       }
-      #gpp .grid li {
-        background: #101113;
-        color: #f2f2f0;
-        transform: skewX(-12deg);
-        padding: 10px 18px 10px 14px;
-        border-left: 4px solid var(--t);
-        width: 92px;
+      #gpp .podium li {
+        width: 88px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
       }
-      #gpp .grid li > * {
+      #gpp .podium svg {
         display: block;
-        transform: skewX(12deg);
+        width: 66px;
+        margin-bottom: -7px;
       }
-      #gpp .grid small {
-        font: 400 14px/1 'IBM Plex Mono', monospace;
-        color: #b7c7e1;
+      #gpp .podium div {
+        width: 100%;
+        height: var(--h);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        background: var(--t);
+        color: #0d0c08;
+        border: 4px solid #0d0c08;
+        border-radius: 14px;
+        box-shadow: inset 0 -6px 0 rgb(13 12 8 / 0.2);
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1;
       }
-      #gpp .grid b {
-        font-size: 28px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        margin-top: 5px;
+      #gpp .podium small {
+        font-size: 15px;
       }
       #gpp .go {
-        --go: #101113;
-        --go-ink: #d4ff3f;
-        font: italic 900 22px/1 'Archivo Variable', sans-serif;
-        text-transform: uppercase;
-        margin-bottom: 18px;
-        height: 54px;
+        --go: #d4ff3f;
+        --go-ink: #0d0c08;
+        font-weight: 900;
+        border: 4px solid #0d0c08;
+        border-radius: 16px;
+        box-shadow: inset 0 -6px 0 #8fb01c;
+        margin-bottom: 0;
+        padding-bottom: 6px;
+        height: 56px;
+        flex: none;
       }
       #gpp .phone {
         position: absolute;
         width: 250px;
         height: auto;
+        border: 7px solid #0d0c08;
         border-radius: 38px;
-        box-shadow: 0 24px 50px rgba(16, 17, 19, 0.35);
+        outline: 2px solid #4a4632;
       }
-      #gpp .cheq {
+      #gpp .kerb {
         position: absolute;
         left: 0;
         right: 0;
         bottom: 0;
-        height: 20px;
-        background: conic-gradient(#101113 25%, transparent 0 50%, #101113 0 75%, transparent 0) 0 0/20px 20px;
+        height: 22px;
+        border-top: 4px solid #0d0c08;
+        background: repeating-linear-gradient(90deg, #d63f3f 0 46px, #cfc6a9 46px 92px);
       }
 
       /* Offline Sudoku */
@@ -826,19 +854,19 @@
     </div>
 
     <div class="card" id="gpp">
-      <div class="brand"><img src="src/assets/gpp-mark.svg" alt="" />Grand Prix Picks</div>
-      <h2>Predict the F1<br />Top 5, session<br />by session.</h2>
+      <div class="brand"><svg viewBox="0 0 100 92"><path d="M8 54C6 22 26 4 50 4s44 18 42 50l-3 20q-2 13-16 13H27q-14 0-16-13Z" fill="#d4ff3f" stroke="#0d0c08" stroke-width="7" stroke-linejoin="round" /><rect x="11" y="31" width="78" height="40" rx="18" fill="#0d0c08" /><circle cx="34" cy="51" r="15" fill="#fff" /><circle cx="66" cy="51" r="15" fill="#fff" /><circle cx="38" cy="52" r="7.5" fill="#0d0c08" /><circle cx="70" cy="52" r="7.5" fill="#0d0c08" /></svg>Grand Prix Picks</div>
+      <h2>Predict the<br />F1 Top 5</h2>
       <p class="eg">An example top five</p>
-      <ul class="grid">
-        <li style="--t: #ff8000"><small>P1</small><b>NOR</b></li>
-        <li style="--t: #ff8000"><small>P2</small><b>PIA</b></li>
-        <li style="--t: #27f4d2"><small>P3</small><b>ANT</b></li>
-        <li style="--t: #27f4d2"><small>P4</small><b>RUS</b></li>
-        <li style="--t: #3671c6"><small>P5</small><b>VER</b></li>
-      </ul>
+      <ol class="podium">
+        <li><svg viewBox="0 0 100 92"><path d="M8 54C6 22 26 4 50 4s44 18 42 50l-3 20q-2 13-16 13H27q-14 0-16-13Z" fill="#f47600" stroke="#0d0c08" stroke-width="6" stroke-linejoin="round" /><path d="M17 36Q20 17 35 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" /><rect x="13" y="35" width="74" height="33" rx="15" fill="#1d1b14" stroke="#0d0c08" stroke-width="5" /><circle cx="37" cy="51" r="11" fill="#fff" /><circle cx="63" cy="51" r="11" fill="#fff" /><circle cx="40" cy="52" r="5.5" fill="#0d0c08" /><circle cx="66" cy="52" r="5.5" fill="#0d0c08" /></svg><div style="--t: #f47600; --h: 112px"><small>1</small>NOR</div></li>
+        <li><svg viewBox="0 0 100 92"><path d="M8 54C6 22 26 4 50 4s44 18 42 50l-3 20q-2 13-16 13H27q-14 0-16-13Z" fill="#f47600" stroke="#0d0c08" stroke-width="6" stroke-linejoin="round" /><path d="M10 62h80l-2 13q-2 11-15 11H27q-13 0-15-11Z" fill="#fff6dc" /><path d="M17 36Q20 17 35 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" /><rect x="13" y="35" width="74" height="33" rx="15" fill="#1d1b14" stroke="#0d0c08" stroke-width="5" /><circle cx="37" cy="51" r="11" fill="#fff" /><circle cx="63" cy="51" r="11" fill="#fff" /><circle cx="40" cy="52" r="5.5" fill="#0d0c08" /><circle cx="66" cy="52" r="5.5" fill="#0d0c08" /></svg><div style="--t: #f47600; --h: 100px"><small>2</small>PIA</div></li>
+        <li><svg viewBox="0 0 100 92"><path d="M8 54C6 22 26 4 50 4s44 18 42 50l-3 20q-2 13-16 13H27q-14 0-16-13Z" fill="#00d7b6" stroke="#0d0c08" stroke-width="6" stroke-linejoin="round" /><path d="M10 62h80l-2 13q-2 11-15 11H27q-13 0-15-11Z" fill="#fff6dc" /><path d="M17 36Q20 17 35 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" /><rect x="13" y="35" width="74" height="33" rx="15" fill="#1d1b14" stroke="#0d0c08" stroke-width="5" /><circle cx="37" cy="51" r="11" fill="#fff" /><circle cx="63" cy="51" r="11" fill="#fff" /><circle cx="40" cy="52" r="5.5" fill="#0d0c08" /><circle cx="66" cy="52" r="5.5" fill="#0d0c08" /></svg><div style="--t: #00d7b6; --h: 89px"><small>3</small>ANT</div></li>
+        <li><svg viewBox="0 0 100 92"><path d="M8 54C6 22 26 4 50 4s44 18 42 50l-3 20q-2 13-16 13H27q-14 0-16-13Z" fill="#00d7b6" stroke="#0d0c08" stroke-width="6" stroke-linejoin="round" /><path d="M17 36Q20 17 35 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" /><rect x="13" y="35" width="74" height="33" rx="15" fill="#1d1b14" stroke="#0d0c08" stroke-width="5" /><circle cx="37" cy="51" r="11" fill="#fff" /><circle cx="63" cy="51" r="11" fill="#fff" /><circle cx="40" cy="52" r="5.5" fill="#0d0c08" /><circle cx="66" cy="52" r="5.5" fill="#0d0c08" /></svg><div style="--t: #00d7b6; --h: 79px"><small>4</small>RUS</div></li>
+        <li><svg viewBox="0 0 100 92"><path d="M8 54C6 22 26 4 50 4s44 18 42 50l-3 20q-2 13-16 13H27q-14 0-16-13Z" fill="#4781d7" stroke="#0d0c08" stroke-width="6" stroke-linejoin="round" /><path d="M17 36Q20 17 35 12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" /><rect x="13" y="35" width="74" height="33" rx="15" fill="#1d1b14" stroke="#0d0c08" stroke-width="5" /><circle cx="37" cy="51" r="11" fill="#fff" /><circle cx="63" cy="51" r="11" fill="#fff" /><circle cx="40" cy="52" r="5.5" fill="#0d0c08" /><circle cx="66" cy="52" r="5.5" fill="#0d0c08" /></svg><div style="--t: #4781d7; --h: 70px"><small>5</small>VER</div></li>
+      </ol>
       <span class="go">Play it</span>
-      <img class="phone" style="right: 34px; top: 40px; transform: rotate(5deg)" src="src/assets/gpp-top5.webp" alt="" />
-      <div class="cheq"></div>
+      <img class="phone" style="right: 34px; top: 40px; transform: rotate(5deg)" src="src/assets/gpp-car.webp" alt="" />
+      <div class="kerb"></div>
     </div>
 
     <div class="card" id="sudoku">
